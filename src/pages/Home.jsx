@@ -1,6 +1,7 @@
 import Hero from '../components/Hero.jsx'
 import AboutSection from '../components/AboutSection.jsx'
 import ServicesSection from '../components/ServicesSection.jsx'
+import ProcessSection from '../components/ProcessSection.jsx'
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Hero />
       <AboutSection />
       <ServicesSection />
+      <ProcessSection />
     </>
   )
 }

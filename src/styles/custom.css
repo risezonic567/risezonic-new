@@ -767,3 +767,159 @@ a {
 }
 
 /* End Service sections */
+
+/* Check */
+
+/* ===== SITE-WIDE TYPOGRAPHY + BUTTONS (sabse neeche rakho) ===== */
+:root {
+  --site-font-heading: 'Poppins', system-ui, sans-serif;  /* Step 1 wala heading font */
+  --site-font-body: 'Inter', system-ui, sans-serif;       /* Step 1 wala paragraph font */
+}
+
+html,
+body {
+  font-family: var(--site-font-body) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--site-font-heading) !important;
+}
+/* heading ke andar ke span/a bhi heading font hi lein */
+h1 *, h2 *, h3 *, h4 *, h5 *, h6 * {
+  font-family: inherit !important;
+}
+
+p, li, label, input, textarea, select, button {
+  font-family: var(--site-font-body) !important;
+}
+
+/* Saare buttons ek jaisa (size, shape, font). Colors apni apni class me hi rahenge */
+.hero-btn-primary,
+.hero-btn-secondary,
+.nav-cta,
+.compact-menu-btn,
+.about-btn,
+.services-btn,
+.btn-site {
+  min-height: 3rem !important;
+  padding: 0 1.5rem !important;
+  gap: 0.5rem !important;
+  font-family: var(--site-font-body) !important;
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  border-radius: 9999px !important;
+}
+
+/* Process Card Sections */
+
+/* ===== Process section ===== */
+:root {
+  --process-bg-1: #fdfeff;
+  --process-bg-2: #f1f6fd;
+  --process-ink: #0f1b2d;
+  --process-muted: #46566e;
+  --process-card: #ffffff;
+  --process-accent: #3552e0;
+  --process-icon-bg: #101826;
+  --process-icon: #ffd21f;
+}
+
+.process-section {
+  background: linear-gradient(180deg, var(--process-bg-1), var(--process-bg-2));
+  color: var(--process-ink);
+  overflow-x: clip; /* slide-in se horizontal scrollbar na aaye */
+}
+.process-eyebrow { color: var(--process-accent); letter-spacing: 0.3em; }
+.process-muted { color: var(--process-muted); }
+.process-line { display: block; height: 1px; width: 60px; background: rgba(15, 27, 45, 0.2); }
+
+.process-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  list-style: none;
+  margin: 3rem 0 0;
+  padding: 0;
+}
+
+.process-row {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* Mobile: image upar, text card neeche (halka overlap) */
+.process-media {
+  order: 1;
+  position: relative;
+  overflow: hidden;
+  height: 210px;
+  border-radius: 32px;
+  background: linear-gradient(135deg, #c9d7f2, #e4ecfa); /* image na mile to */
+}
+.process-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+.process-row:hover .process-media img { transform: scale(1.05); }
+
+.process-body {
+  order: 2;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: -28px 12px 0;
+  padding: 26px 24px;
+  border-radius: 32px;
+  background: var(--process-card);
+  box-shadow: 0 14px 40px rgba(15, 27, 45, 0.1);
+}
+
+.process-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--process-icon-bg);
+  color: var(--process-icon);
+}
+.process-title { margin: 0; font-size: 22px; font-weight: 700; color: var(--process-ink); }
+.process-num { color: var(--process-accent); }
+.process-rule {
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin: 10px 0 12px;
+  background: var(--process-accent);
+  transform-origin: left;
+}
+.process-text { margin: 0; max-width: 40ch; font-size: 15px; line-height: 1.6; color: var(--process-muted); }
+
+/* Desktop: text card aur image side by side, curved overlap */
+@media (min-width: 1024px) {
+  .process-row { grid-template-columns: 1.1fr 1fr; align-items: stretch; }
+  .process-row.is-reverse { grid-template-columns: 1fr 1.1fr; }
+
+  .process-media { height: auto; min-height: 230px; border-radius: 44px; }
+  .process-body { margin: 0; padding: 34px 44px; border-radius: 44px; min-height: 230px; }
+
+  /* normal row: text left, image right */
+  .process-row:not(.is-reverse) .process-body { order: 1; margin-right: -44px; }
+  .process-row:not(.is-reverse) .process-media { order: 2; }
+
+  /* reverse row: image left, text right */
+  .process-row.is-reverse .process-media { order: 1; }
+  .process-row.is-reverse .process-body { order: 2; margin-left: -44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-media img { transition: none; }
+}
