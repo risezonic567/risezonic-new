@@ -12,7 +12,7 @@ export const processSteps = [
     title: 'Plan & Discover',
     text: 'We start by understanding your goals, audience and challenges to craft the perfect strategy.',
     Icon: Lightbulb,
-    image: '/images/process/plan-discover.jpg',
+    image: 'https://res.cloudinary.com/vh1mtk64/image/upload/v1797596954/launch-grow.jpg',
     alt: 'Strategy plan notebook on a desk',
   },
   {
@@ -20,7 +20,7 @@ export const processSteps = [
     title: 'Develop & Build',
     text: 'Our team turns ideas into powerful digital solutions, with clean code, seamless design and smart functionality.',
     Icon: Settings,
-    image: '/images/process/develop-build.jpg',
+    image: 'https://res.cloudinary.com/vh1mtk64/image/upload/v1797597133/develop-build.jpg',
     alt: 'Developer writing code on a laptop',
   },
   {
@@ -28,7 +28,7 @@ export const processSteps = [
     title: 'Launch & Grow',
     text: 'We deploy your solution and optimize it for performance, visibility and measurable results.',
     Icon: Rocket,
-    image: '/images/process/launch-grow.jpg',
+    image: 'https://res.cloudinary.com/vh1mtk64/image/upload/v1797596954/plan-discover.jpg',
     alt: 'Laptop showing a growth chart',
   },
   {
@@ -36,7 +36,7 @@ export const processSteps = [
     title: 'Support & Evolve',
     text: 'We stay with you for the long run, offering ongoing support and continuous improvements.',
     Icon: Headset,
-    image: '/images/process/support-evolve.jpg',
+    image: 'https://res.cloudinary.com/vh1mtk64/image/upload/v1797596955/support-evolve.jpg',
     alt: 'Notebook and pen on a desk',
   },
 ]

@@ -491,34 +491,6 @@ a {
   transform: scale(0.97);
 }
 
-/* Service card */
-
-/* ===== Service cards (hero marquee) ===== */
-.service-card {
-  background: #0c1320;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #ececea;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.35);
-}
-
-.service-card-media {
-  background: linear-gradient(135deg, rgba(75, 110, 255, 0.35), rgba(255, 210, 31, 0.25));
-}
-
-.service-card-icon {
-  background: rgba(10, 16, 26, 0.88);
-  color: #ececea;
-}
-
-.service-card-text {
-  color: rgba(236, 236, 234, 0.82);
-}
 
 /* Home Page services Sections */
 
@@ -1008,3 +980,80 @@ button {
     transition: none;
   }
 }
+
+
+/* Dashboard Hero Section */
+
+/* ===== Hero dashboard card ===== */
+.hero-dash-card {
+  background: rgba(12, 19, 32, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  color: #ececea;
+}
+@media (min-width: 640px) {
+  .hero-dash-card { padding: 28px; }
+}
+.hero-dash-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hero-dash-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hero-dash-chart { display: block; width: 100%; height: auto; margin: 18px 0 10px; }
+.hero-dash-label { margin: 0; font-size: 13px; color: rgba(236, 236, 234, 0.65); }
+.hero-dash-stat { margin: 2px 0 0; font-size: 30px; font-weight: 700; line-height: 1.1; }
+.hero-dash-stat small { margin-left: 4px; font-size: 14px; font-weight: 500; color: rgba(236, 236, 234, 0.65); }
+.hero-dash-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.hero-dash-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  font-weight: 500;
+}
+.hero-dash-chip i { display: block; width: 8px; height: 8px; border-radius: 50%; }
+.hero-dash-live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(236, 236, 234, 0.8);
+}
+.hero-dash-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2dd4a8;
+  animation: hero-dash-pulse 1.8s ease-in-out infinite;
+}
+@keyframes hero-dash-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-dash-live-dot { animation: none; }
+}
+
+/* ===== Hero dashboard chart ===== */

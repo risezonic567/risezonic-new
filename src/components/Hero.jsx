@@ -48,7 +48,7 @@ import { useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import ServiceMarquee from './ServiceMarquee.jsx'
+import HeroDashboard  from '../components/HeroDashboard.jsx'
 import HeroTileFloor from './HeroTileFloor.jsx'
 
 // Tile floor background on/off yahin se karo
@@ -105,7 +105,7 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <ServiceMarquee />
+        <HeroDashboard  />
       </div>
 
       <div className="mx-auto mt-5 h-px w-full max-w-screen-2xl bg-soft sm:mt-7" />
