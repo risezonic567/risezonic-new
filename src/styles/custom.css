@@ -1,4 +1,10 @@
 /* Global theme canvas */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
   font-family: var(--font-body);
   color: var(--color-text-main);
@@ -557,14 +563,15 @@ a {
 
 .services-strip {
   position: relative;
-  flex: 1;
+  flex: 1 1 0%;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
   border-radius: 24px;
   background: var(--services-card);
   cursor: pointer;
-  transition: flex 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  contain: layout style paint;
+  transition: flex-grow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .services-strip.is-active {
@@ -582,16 +589,14 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.15);
-  filter: saturate(0.7) brightness(0.75);
-  transition: transform 0.8s ease, filter 0.6s ease;
+  transform: translateZ(0) scale(1.06);
+  will-change: transform;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .services-strip.is-active .services-strip-img {
-  transform: scale(1);
-  filter: saturate(1) brightness(1);
+  transform: translateZ(0) scale(1);
 }
-
 .services-strip-shade {
   position: absolute;
   inset: 0;
@@ -631,18 +636,17 @@ a {
   right: 24px;
   bottom: 24px;
   opacity: 0;
-  transform: translateY(16px);
+  transform: translate3d(0, 10px, 0);
   pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.5s ease;
+  transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .services-strip.is-active .services-strip-body {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
   pointer-events: auto;
-  transition-delay: 0.2s;
+  transition-delay: 0.08s;
 }
-
 .services-strip-icon {
   display: grid;
   place-items: center;
@@ -993,9 +997,13 @@ button {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   color: #ececea;
 }
+
 @media (min-width: 640px) {
-  .hero-dash-card { padding: 28px; }
+  .hero-dash-card {
+    padding: 28px;
+  }
 }
+
 .hero-dash-title {
   margin: 0;
   font-size: 13px;
@@ -1003,6 +1011,7 @@ button {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+
 .hero-dash-badge {
   display: inline-flex;
   align-items: center;
@@ -1014,11 +1023,43 @@ button {
   font-weight: 700;
   white-space: nowrap;
 }
-.hero-dash-chart { display: block; width: 100%; height: auto; margin: 18px 0 10px; }
-.hero-dash-label { margin: 0; font-size: 13px; color: rgba(236, 236, 234, 0.65); }
-.hero-dash-stat { margin: 2px 0 0; font-size: 30px; font-weight: 700; line-height: 1.1; }
-.hero-dash-stat small { margin-left: 4px; font-size: 14px; font-weight: 500; color: rgba(236, 236, 234, 0.65); }
-.hero-dash-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+
+.hero-dash-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 18px 0 10px;
+}
+
+.hero-dash-label {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(236, 236, 234, 0.65);
+}
+
+.hero-dash-stat {
+  margin: 2px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hero-dash-stat small {
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(236, 236, 234, 0.65);
+}
+
+.hero-dash-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
 .hero-dash-chip {
   display: inline-flex;
   align-items: center;
@@ -1030,7 +1071,14 @@ button {
   font-size: 13px;
   font-weight: 500;
 }
-.hero-dash-chip i { display: block; width: 8px; height: 8px; border-radius: 50%; }
+
+.hero-dash-chip i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
 .hero-dash-live {
   display: flex;
   align-items: center;
@@ -1041,6 +1089,7 @@ button {
   letter-spacing: 0.14em;
   color: rgba(236, 236, 234, 0.8);
 }
+
 .hero-dash-live-dot {
   width: 9px;
   height: 9px;
@@ -1048,12 +1097,25 @@ button {
   background: #2dd4a8;
   animation: hero-dash-pulse 1.8s ease-in-out infinite;
 }
+
 @keyframes hero-dash-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(1.35); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-dash-live-dot { animation: none; }
+  .hero-dash-live-dot {
+    animation: none;
+  }
 }
 
 /* ===== Hero dashboard chart ===== */

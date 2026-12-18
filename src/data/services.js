@@ -32,13 +32,7 @@ const services = [
     'Technical and content SEO that helps your website rank higher on Google and bring steady organic traffic.',
     'https://res.cloudinary.com/vh1mtk64/image/upload/v1797597182/seo.jpg'
   ),
-  make(
-    'analytics',
-    'Analytics',
-    BarChart3,
-    'Clear dashboards and tracking so you always know which campaigns work and where your money goes.',
-    ''
-  ),
+
   make(
     'email-marketing',
     'Email marketing',
