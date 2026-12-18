@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap');
+@import 'tailwindcss';
+@import './styles/custom.css';
+
+@theme {
+  --color-bg-base: #3f5239;
+  --color-base: var(--color-bg-base);
+  --color-bg-deep: #2c3827;
+  --color-deep: var(--color-bg-deep);
+  --color-sage: #7f9b6b;
+  --color-sage-soft: #b9c9a6;
+  --color-cream: #ececea;
+  --color-main: var(--color-cream);
+  --color-text-main: var(--color-main);
+  --color-text-muted: rgb(236 236 234 / 60%);
+  --color-muted: var(--color-text-muted);
+  --color-border-soft: rgb(255 255 255 / 12%);
+  --color-soft: var(--color-border-soft);
+  --color-whatsapp: #25d366;
+  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+}
+
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
