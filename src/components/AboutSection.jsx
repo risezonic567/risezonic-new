@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowRight, Trophy } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { aboutContent, floatingCards } from '../data/aboutData.js'
@@ -39,6 +39,33 @@ export default function AboutSection() {
   const rawY = useMotionValue(0)
   const mx = useSpring(rawX, { stiffness: 80, damping: 18 })
   const my = useSpring(rawY, { stiffness: 80, damping: 18 })
+
+  const ringRotate = useMotionValue(0)
+  const ringHover = useRef(false)
+  const ringDrag = useRef(null)
+
+  useAnimationFrame((_, delta) => {
+    if (reduce || ringHover.current || ringDrag.current) return
+    ringRotate.set(ringRotate.get() + delta * 0.009) // 0.009 deg/ms = 360deg in 40s
+  })
+
+  const angleOf = (e) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI
+  }
+
+  const ringDown = (e) => {
+    e.currentTarget.setPointerCapture(e.pointerId)
+    ringDrag.current = { start: angleOf(e), base: ringRotate.get() }
+  }
+  const ringMove = (e) => {
+    if (!ringDrag.current) return
+    ringRotate.set(ringDrag.current.base + (angleOf(e) - ringDrag.current.start))
+  }
+  const ringUp = (e) => {
+    ringDrag.current = null
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
+  }
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] })
   const decoY1 = useTransform(scrollYProgress, [0, 1], [60, -60])
@@ -102,15 +129,20 @@ export default function AboutSection() {
           />
 
           <motion.div
-            className="about-ring absolute inset-[3%] rounded-full"
-            animate={reduce ? undefined : { rotate: 360 }}
-            transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
+            className="about-ring absolute inset-[3%] cursor-grab touch-none select-none rounded-full active:cursor-grabbing"
+            style={{ rotate: ringRotate }}
+            onPointerEnter={() => { ringHover.current = true }}
+            onPointerLeave={() => { ringHover.current = false }}
+            onPointerDown={ringDown}
+            onPointerMove={ringMove}
+            onPointerUp={ringUp}
+            onPointerCancel={ringUp}
             aria-hidden="true"
           >
             <span className="about-orbit-dot absolute left-1/2 top-0 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full" />
           </motion.div>
 
-          <div className="absolute inset-x-0 bottom-0 flex h-[96%] justify-center">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[96%] justify-center">
             <motion.img
               src="https://i.postimg.cc/657y6Ch0/Image-4-2.png"
               alt="Risezonic digital marketing consultant holding a tablet"

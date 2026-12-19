@@ -42,11 +42,11 @@ export default function ProcessSection() {
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <header data-reveal className={`mx-auto max-w-3xl text-center ${reveal}`}>
           <div className="flex items-center justify-center gap-4">
-            <span className="block h-px w-[60px] bg-[#2f3fe0]/30" aria-hidden="true" />
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2f3fe0]">
+            <span className="block h-px w-[60px] bg-[#0f172a]/30" aria-hidden="true" />
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0f172a]">
               {processContent.eyebrow}
             </span>
-            <span className="block h-px w-[60px] bg-[#2f3fe0]/30" aria-hidden="true" />
+            <span className="block h-px w-[60px] bg-[#0f172a]/30" aria-hidden="true" />
           </div>
           <h2 id="process-heading" className="mt-4 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
             {processContent.title}
@@ -74,9 +74,9 @@ export default function ProcessSection() {
                     </span>
                     <div>
                       <h3 className="text-xl font-bold leading-snug text-[#0f172a] lg:text-2xl">
-                        <span className="text-[#2f3fe0]">{step.number}.</span> {step.title}
+                        <span className="text-[#0f172a]">{step.number}.</span> {step.title}
                       </h3>
-                      <span className="my-3 block h-0.5 w-10 bg-[#2f3fe0]" aria-hidden="true" />
+                      <span className="my-3 block h-0.5 w-10 bg-[#0f172a]" aria-hidden="true" />
                       <p className="max-w-md text-[15px] leading-relaxed text-slate-600">{step.text}</p>
                     </div>
                   </div>
