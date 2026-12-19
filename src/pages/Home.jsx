@@ -22,7 +22,6 @@ export default function Home() {
         <QuoteSection />
         <TestimonialsSection />
         <FaqSection />
-
       </Suspense>
     </>
   )

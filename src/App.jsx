@@ -6,6 +6,7 @@ import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
 import useScrollRestore from './hooks/useScrollRestore.js'
 import BouncingBall from './components/BouncingBall.jsx'
+// import BouncingBallText from './components/BouncingBalltext.jsx'
 
 const ComingSoon = lazy(() => import('./pages/ComingSoon.jsx'))
 
@@ -28,6 +29,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
+      {/* <BouncingBallText /> */}
       <BouncingBall />
       <WhatsappButton />
       <Footer />
