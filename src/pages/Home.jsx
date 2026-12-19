@@ -7,6 +7,8 @@ const ProcessSection = lazy(() => import('../components/ProcessSection.jsx'))
 const StatsSection = lazy(() => import('../components/StatsSection.jsx'))
 const QuoteSection = lazy(() => import('../components/QuoteSection.jsx'))
 const TestimonialsSection = lazy(() => import('../components/TestimonialsSection.jsx'))
+const FaqSection = lazy(() => import('../components/FaqSection.jsx'))
+
 
 export default function Home() {
   return (
@@ -19,6 +21,7 @@ export default function Home() {
         <StatsSection />
         <QuoteSection />
         <TestimonialsSection />
+        <FaqSection />
 
       </Suspense>
     </>
