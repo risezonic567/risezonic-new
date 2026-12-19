@@ -37,7 +37,7 @@ export default function ProcessSection() {
       ref={rootRef}
       id="process"
       aria-labelledby="process-heading"
-      className="bg-white py-20 text-slate-900 lg:py-28"
+      className="bg-[#f3f6ec] py-20 text-slate-900 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <header data-reveal className={`mx-auto max-w-3xl text-center ${reveal}`}>
