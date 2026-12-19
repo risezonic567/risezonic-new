@@ -1,24 +1,18 @@
-import { lazy, Suspense, useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
+import { Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import WhatsappButton from './components/WhatsappButton.jsx'
 import Footer from './components/Footer.jsx'
+import Home from './pages/Home.jsx'
+import useScrollRestore from './hooks/useScrollRestore.js'
 
-const Home = lazy(() => import('./pages/Home.jsx'))
 const ComingSoon = lazy(() => import('./pages/ComingSoon.jsx'))
 
-function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
-  return null
-}
-
 export default function App() {
+  useScrollRestore()
+
   return (
     <div className="min-h-screen bg-base text-main">
-      <ScrollToTop />
       <Navbar />
       <main>
         <Suspense fallback={<div className="grid min-h-screen place-items-center text-muted">Loading...</div>}>

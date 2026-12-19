@@ -3,6 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { ArrowRight, Trophy } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { aboutContent, floatingCards } from '../data/aboutData.js'
+import '../styles/about.css'
 
 function FloatingCard({ card, index, mx, my, reduce }) {
   const x = useTransform(mx, (v) => v * card.depth)
@@ -40,17 +41,17 @@ export default function AboutSection() {
   const my = useSpring(rawY, { stiffness: 80, damping: 18 })
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] })
- const decoY1 = useTransform(scrollYProgress, [0, 1], [60, -60])
-const decoY2 = useTransform(scrollYProgress, [0, 1], [-40, 40])
+  const decoY1 = useTransform(scrollYProgress, [0, 1], [60, -60])
+  const decoY2 = useTransform(scrollYProgress, [0, 1], [-40, 40])
 
-const topScale = useTransform(scrollYProgress, [0, 0.3, 1], [0.35, 1, 1.08])
-const topY = useTransform(scrollYProgress, [0, 0.3, 1], [-40, 0, 40])
-const topOpacity = useTransform(scrollYProgress, [0, 0.25], [0, 0.7])
+  const topScale = useTransform(scrollYProgress, [0, 0.3, 1], [0.35, 1, 1.08])
+  const topY = useTransform(scrollYProgress, [0, 0.3, 1], [-40, 0, 40])
+  const topOpacity = useTransform(scrollYProgress, [0, 0.25], [0, 0.7])
 
-// Neeche wala circle: neeche se upar uthta hai
-const bottomScale = useTransform(scrollYProgress, [0, 0.35, 1], [0.5, 1, 1.05])
-const bottomY = useTransform(scrollYProgress, [0, 0.35, 1], [200, 0, -50])
-const bottomOpacity = useTransform(scrollYProgress, [0, 0.3], [0, 0.9])
+  // Neeche wala circle: neeche se upar uthta hai
+  const bottomScale = useTransform(scrollYProgress, [0, 0.35, 1], [0.5, 1, 1.05])
+  const bottomY = useTransform(scrollYProgress, [0, 0.35, 1], [200, 0, -50])
+  const bottomOpacity = useTransform(scrollYProgress, [0, 0.3], [0, 0.9])
 
   const handleMove = (e) => {
     if (reduce) return
@@ -78,16 +79,16 @@ const bottomOpacity = useTransform(scrollYProgress, [0, 0.3], [0, 0.9])
       onMouseLeave={handleLeave}
       aria-labelledby="about-heading"
     >
-    <motion.div
-  className="about-deco about-deco-top"
-  style={reduce ? undefined : { scale: topScale, y: topY, opacity: topOpacity, originX: 1, originY: 0 }}
-  aria-hidden="true"
-/>
-<motion.div
-  className="about-deco about-deco-bottom"
-  style={reduce ? undefined : { scale: bottomScale, y: bottomY, opacity: bottomOpacity, originX: 1, originY: 1 }}
-  aria-hidden="true"
-/>
+      <motion.div
+        className="about-deco about-deco-top"
+        style={reduce ? undefined : { scale: topScale, y: topY, opacity: topOpacity, originX: 1, originY: 0 }}
+        aria-hidden="true"
+      />
+      <motion.div
+        className="about-deco about-deco-bottom"
+        style={reduce ? undefined : { scale: bottomScale, y: bottomY, opacity: bottomOpacity, originX: 1, originY: 1 }}
+        aria-hidden="true"
+      />
 
       <div className="relative mx-auto grid max-w-[1300px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         {/* Left: visual */}
@@ -122,7 +123,7 @@ const bottomOpacity = useTransform(scrollYProgress, [0, 0.3], [0, 0.9])
               transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
             />
           </div>
-{/* 
+          {/* 
           {floatingCards.map((card, i) => (
             <FloatingCard key={card.label} card={card} index={i} mx={mx} my={my} reduce={reduce} />
           ))} */}
@@ -146,7 +147,7 @@ const bottomOpacity = useTransform(scrollYProgress, [0, 0.3], [0, 0.9])
             {aboutContent.title}
           </motion.h2>
 
-          <motion.p variants={item} className="about-muted hero-subtext mt-6 text-base leading-relaxed sm:text-lg">
+          <motion.p variants={item} className="about-muted mt-6 text-base leading-relaxed sm:text-lg">
             {aboutContent.body}
           </motion.p>
 

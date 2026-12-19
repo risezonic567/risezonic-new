@@ -1,107 +1,108 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
 import { processContent, processSteps } from '../data/processSteps.js'
 
-function ProcessRow({ step, index, reduce }) {
-  const reverse = index % 2 === 1
-  const { Icon } = step
-  const dir = reverse ? 1 : -1 // normal row: text left (-), image right (+)
-  const ease = [0.22, 1, 0.36, 1]
-
-  return (
-    <li className={`process-row${reverse ? ' is-reverse' : ''}`}>
-      <motion.div
-        className="process-body"
-        initial={reduce ? false : { opacity: 0, x: 60 * dir }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.7, ease }}
-      >
-        <motion.span
-          className="process-icon"
-          initial={reduce ? false : { opacity: 0, scale: 0.5, rotate: -25 }}
-          whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-          viewport={{ once: true }}
-          transition={{ type: 'spring', stiffness: 200, damping: 14, delay: 0.35 }}
-        >
-          <Icon size={30} strokeWidth={1.6} />
-        </motion.span>
-        <div>
-          <h3 className="process-title">
-            <span className="process-num">{step.number}.</span> {step.title}
-          </h3>
-          <motion.span
-            className="process-rule"
-            initial={reduce ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-          />
-          <p className="process-text">{step.text}</p>
-        </div>
-      </motion.div>
-
-      <motion.div
-        className="process-media"
-        initial={reduce ? false : { opacity: 0, x: -60 * dir }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.7, ease }}
-      >
-        <motion.img
-          src={step.image}
-          alt={step.alt}
-          width="800"
-          height="520"
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          initial={reduce ? false : { scale: 1.2 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.1, ease }}
-          onError={(e) => { e.currentTarget.style.display = 'none' }}
-        />
-      </motion.div>
-    </li>
-  )
-}
-
 export default function ProcessSection() {
-  const reduce = useReducedMotion()
+  const rootRef = useRef(null)
 
-  const head = { hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.12 } } }
-  const rise = {
-    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 24 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-  }
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return undefined
+    const targets = root.querySelectorAll('[data-reveal]')
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.setAttribute('data-visible', ''))
+      return undefined
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.setAttribute('data-visible', '')
+          io.unobserve(entry.target)
+        })
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
+    )
+    targets.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
+  // Sirf opacity + transform animate hota hai (GPU par chalta hai, smooth rehta hai)
+  const reveal =
+    'motion-safe:opacity-0 motion-safe:translate-y-6 motion-safe:transition-[opacity,transform] motion-safe:duration-700 motion-safe:ease-out data-[visible]:opacity-100 data-[visible]:translate-y-0'
 
   return (
-    <section id="process" className="process-section py-20 lg:py-28" aria-labelledby="process-heading">
+    <section
+      ref={rootRef}
+      id="process"
+      aria-labelledby="process-heading"
+      className="bg-white py-20 text-slate-900 lg:py-28"
+    >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <motion.div
-          className="mx-auto max-w-2xl text-center"
-          variants={head}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.4 }}
-        >
-          <motion.div variants={rise} className="flex items-center justify-center gap-4">
-            <span className="process-line" aria-hidden="true" />
-            <span className="process-eyebrow text-xs font-semibold uppercase">{processContent.eyebrow}</span>
-            <span className="process-line" aria-hidden="true" />
-          </motion.div>
-          <motion.h2 id="process-heading" variants={rise} className="mt-4 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+        <header data-reveal className={`mx-auto max-w-3xl text-center ${reveal}`}>
+          <div className="flex items-center justify-center gap-4">
+            <span className="block h-px w-[60px] bg-[#2f3fe0]/30" aria-hidden="true" />
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2f3fe0]">
+              {processContent.eyebrow}
+            </span>
+            <span className="block h-px w-[60px] bg-[#2f3fe0]/30" aria-hidden="true" />
+          </div>
+          <h2 id="process-heading" className="mt-4 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
             {processContent.title}
-          </motion.h2>
-          <motion.p variants={rise} className="process-muted mt-5 text-base leading-relaxed sm:text-lg">
-            {processContent.text}
-          </motion.p>
-        </motion.div>
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">{processContent.text}</p>
+        </header>
 
-        <ol className="process-list mt-12">
-          {processSteps.map((step, i) => (
-            <ProcessRow key={step.number} step={step} index={i} reduce={reduce} />
-          ))}
+        <ol className="mx-auto mt-14 flex max-w-[1140px] list-none flex-col gap-6 p-0 lg:mt-20">
+          {processSteps.map((step, i) => {
+            const { Icon } = step
+            const reversed = i % 2 === 1
+            return (
+              <li
+                key={step.number}
+                data-reveal
+                className={`relative flex flex-col [contain-intrinsic-size:auto_230px] [content-visibility:auto] lg:h-[230px] ${
+                  reversed ? 'lg:flex-row-reverse' : 'lg:flex-row'
+                } ${reveal}`}
+              >
+                {/* Text card (image ke upar overlap karta hai) */}
+                <div className="relative z-10 order-2 -mt-8 flex w-full items-center rounded-[2rem] bg-white px-6 py-8 lg:order-none lg:mt-0 lg:w-[56%] lg:px-11 lg:py-0">
+                  <div className="flex items-center gap-5">
+                    <span className="grid size-16 shrink-0 place-items-center rounded-full bg-[#0f172a] text-yellow-400">
+                      <Icon size={28} strokeWidth={1.6} />
+                    </span>
+                    <div>
+                      <h3 className="text-xl font-bold leading-snug text-[#0f172a] lg:text-2xl">
+                        <span className="text-[#2f3fe0]">{step.number}.</span> {step.title}
+                      </h3>
+                      <span className="my-3 block h-0.5 w-10 bg-[#2f3fe0]" aria-hidden="true" />
+                      <p className="max-w-md text-[15px] leading-relaxed text-slate-600">{step.text}</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Image (card ke peeche thoda sa chhupi hui) */}
+                <div
+                  className={`order-1 h-56 w-full lg:order-none lg:h-full lg:w-[47%] ${
+                    reversed ? 'lg:-mr-[3%]' : 'lg:-ml-[3%]'
+                  }`}
+                >
+                  <img
+                    src={step.image}
+                    alt={step.alt}
+                    width="800"
+                    height="520"
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="h-full w-full rounded-[2rem] object-cover"
+                    onError={(e) => { e.currentTarget.style.display = 'none' }}
+                  />
+                </div>
+              </li>
+            )
+          })}
         </ol>
       </div>
     </section>

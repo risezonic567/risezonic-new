@@ -1,16 +1,24 @@
+import { lazy, Suspense } from 'react'
 import Hero from '../components/Hero.jsx'
-import AboutSection from '../components/AboutSection.jsx'
-import ServicesSection from '../components/ServicesSection.jsx'
-import ProcessSection from '../components/ProcessSection.jsx'
+
+const AboutSection = lazy(() => import('../components/AboutSection.jsx'))
+const ServicesSection = lazy(() => import('../components/ServicesSection.jsx'))
+const ProcessSection = lazy(() => import('../components/ProcessSection.jsx'))
+const StatsSection = lazy(() => import('../components/StatsSection.jsx'))
+const QuoteSection = lazy(() => import('../components/QuoteSection.jsx'))
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <AboutSection />
-      <ServicesSection />
-      <ProcessSection />
-      
+      <Suspense fallback={null}>
+        <AboutSection />
+        <ServicesSection />
+        <ProcessSection />
+        <StatsSection />
+        <QuoteSection />
+
+      </Suspense>
     </>
   )
 }

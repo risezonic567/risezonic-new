@@ -52,12 +52,13 @@ function PerfChart({ reduce }) {
     <svg className="hero-dash-chart" viewBox="0 0 400 160" role="img" aria-label="Campaign performance trending upward">
       <defs>
         <linearGradient id="dash-line" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#4b6bff" />
-          <stop offset="1" stopColor="#2dd4a8" />
+          <stop offset="0" stopColor="#b9c9a6" />
+          <stop offset="0.5" stopColor="#7f9b6b" />
+          <stop offset="1" stopColor="#4f7a52" />
         </linearGradient>
         <linearGradient id="dash-area" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#2dd4a8" stopOpacity="0.28" />
-          <stop offset="1" stopColor="#2dd4a8" stopOpacity="0" />
+          <stop offset="0" stopColor="#7f9b6b" stopOpacity="0.28" />
+          <stop offset="1" stopColor="#7f9b6b" stopOpacity="0" />
         </linearGradient>
       </defs>
 

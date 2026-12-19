@@ -6,7 +6,7 @@ import services, { shortText } from '../data/services.js'
 
 // Har kitne ms par agli strip khule. 0 = autoplay band
 const AUTOPLAY_MS = 2800
-const DEFAULT_OPEN = 3
+const DEFAULT_OPEN = 0
 
 export default function ServicesSection() {
   const reduce = useReducedMotion()
@@ -21,10 +21,21 @@ export default function ServicesSection() {
     return () => clearInterval(id)
   }, [inView, interacted, reduce])
 
+  useEffect(() => {
+    services.forEach((s) => {
+      const im = new Image()
+      im.src = s.image
+      im.decode?.().catch(() => { })
+    })
+  }, [])
+
   const choose = (i) => {
     if (!interacted) setInteracted(true)
     if (active !== i) setActive(i)
   }
+
+  // Active strip ko zyada space, baaki ko kam. Desktop pe columns, mobile pe rows.
+  const track = services.map((_, i) => (i === active ? '5fr' : '1fr')).join(' ')
 
   const head = {
     hidden: {},
@@ -37,27 +48,6 @@ export default function ServicesSection() {
       opacity: 1,
       y: 0,
       transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-    },
-  }
-
-  const list = {
-    hidden: {},
-    show: {
-      transition: {
-        staggerChildren: reduce ? 0 : 0.05,
-        delayChildren: reduce ? 0 : 0.05,
-      },
-    },
-  }
-
-  // clipPath hata kar pure GPU-accelerated transform + opacity
-  const strip = {
-    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 36, scaleY: 0.96 },
-    show: {
-      opacity: 1,
-      y: 0,
-      scaleY: 1,
-      transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
     },
   }
 
@@ -92,31 +82,43 @@ export default function ServicesSection() {
           </motion.p>
         </motion.div>
 
+        {/* Poori list ek saath fade-up (per-strip stagger hata diya) */}
         <motion.ul
           ref={stripsRef}
-          className="services-strips mt-12"
-          variants={list}
-          initial="hidden"
-          whileInView="show"
+          initial={reduce ? false : { opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          style={{ '--track': track }}
+          className="mt-12 grid h-[580px] list-none gap-3 p-0 transition-[grid-template-columns,grid-template-rows] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [grid-template-rows:var(--track)] motion-reduce:transition-none lg:h-[480px] lg:[grid-template-columns:var(--track)] lg:[grid-template-rows:none]"
         >
           {services.map((service, i) => {
             const { Icon, title, image, path, slug } = service
             const isActive = i === active
             return (
-              <motion.li
+              <li
                 key={slug}
-                variants={strip}
-                style={{ willChange: 'transform, opacity', transformOrigin: 'bottom center' }}
-                className={`services-strip${isActive ? ' is-active' : ''}`}
                 tabIndex={0}
                 aria-expanded={isActive}
                 onMouseEnter={() => choose(i)}
                 onFocus={() => choose(i)}
                 onClick={() => choose(i)}
+                className="relative min-h-0 min-w-0 cursor-pointer overflow-hidden rounded-3xl outline-none [contain:layout_paint] focus-visible:ring-2 focus-visible:ring-white/70"
               >
                 <img
-                  className="services-strip-img"
+                  src={image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none'
+                  }}
+                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out motion-reduce:transition-none ${isActive ? 'scale-100' : 'scale-110'
+                    }`}
+                />
+                {/* <div className="services-strip-shade pointer-events-none absolute inset-0" aria-hidden="true" /> */}
+                <img
                   src={image}
                   alt=""
                   loading="eager"
@@ -125,27 +127,48 @@ export default function ServicesSection() {
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
                   }}
+                  className="absolute left-1/2 top-1/2 h-[420px] w-full max-w-none -translate-x-1/2 -translate-y-1/2 transform-gpu object-cover lg:h-[480px] lg:w-[800px]"
                 />
-                <div className="services-strip-shade" aria-hidden="true" />
-                <span className="services-strip-num">{String(i + 1).padStart(2, '0')}</span>
-                <span className="services-strip-vtitle">{title}</span>
+                  <div
+    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/5 to-transparent"
+    aria-hidden="true"
+  />
+                <span className="services-strip-num absolute left-4 top-4 z-10 text-sm font-semibold">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
 
-                <div className="services-strip-body">
-                  <span className="services-strip-icon">
+                {/* Inactive strip ka title: desktop pe vertical, mobile pe horizontal */}
+                <span
+                  className={`services-strip-vtitle absolute left-14 top-1/2 z-10 -translate-y-1/2 whitespace-nowrap text-base font-semibold text-white transition-opacity duration-300 lg:bottom-6 lg:left-1/2 lg:top-auto lg:-translate-x-1/2 lg:translate-y-0 lg:rotate-180 lg:[writing-mode:vertical-rl] ${isActive ? 'opacity-0' : 'opacity-100 delay-200'
+                    }`}
+                >
+                  {title}
+                </span>
+
+                {/* Fixed width => strip resize hote waqt text reflow nahi hota */}
+                <div
+                  className={`absolute bottom-0 left-0 z-10 flex w-full flex-col items-start gap-3 p-5 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none lg:w-[340px] lg:p-7 ${isActive
+                      ? 'translate-y-0 opacity-100 delay-200'
+                      : 'pointer-events-none translate-y-4 opacity-0'
+                    }`}
+                >
+                  <span className="services-strip-icon grid size-11 place-items-center rounded-full">
                     <Icon size={20} strokeWidth={2} />
                   </span>
-                  <h3>{title}</h3>
-                  <p>{service.tagline ?? shortText(service.description, 10)}</p>
+                  <h3 className="text-xl font-bold leading-snug text-white lg:text-2xl">{title}</h3>
+                  <p className="line-clamp-3 text-sm leading-relaxed text-white/85">
+                    {service.tagline ?? shortText(service.description, 10)}
+                  </p>
                   <Link
                     to={path}
                     tabIndex={isActive ? 0 : -1}
                     aria-label={`Learn more about ${title}`}
-                    className="services-strip-link"
+                    className="services-strip-link inline-flex items-center gap-1.5 text-sm font-semibold"
                   >
                     Learn More <ArrowRight size={14} />
                   </Link>
                 </div>
-              </motion.li>
+              </li>
             )
           })}
         </motion.ul>

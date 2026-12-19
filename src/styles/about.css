@@ -1,0 +1,76 @@
+/* ===== About section (sirf is section ki CSS) ===== */
+.about-section {
+  --a-bg-1: #f3f6ec;
+  --a-bg-2: #f3f6ec;
+  --a-ink: #1f3a28;
+  --a-muted: #3d5545;
+  --a-accent: #4f7a52;
+  --a-blob: #3f5239;
+  --a-deco-light: #cfdcc2;
+  --a-deco-dark: #3f5239;
+  --a-btn-bg: #3f5239;
+  --a-btn-hover: #2c3827;
+  --a-gold: #b8921f;
+
+  background: #f3f6ec;
+  color: var(--a-ink);
+}
+
+.about-ink,
+.about-heading { color: var(--a-ink); }
+.about-muted { color: var(--a-muted); }
+.about-accent { color: var(--a-accent); }
+.about-rule { background: var(--a-accent); }
+.about-divider { background: var(--a-ink); opacity: 0.3; }
+
+.about-blob {
+  background: var(--a-blob);
+  border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%;
+}
+.about-ring { border: 1px solid rgba(31, 58, 40, 0.25); }
+.about-orbit-dot { background: var(--a-accent); }
+
+.about-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(31, 58, 40, 0.12);
+}
+
+.about-trophy {
+  color: var(--a-gold);
+  background: rgba(184, 146, 31, 0.12);
+}
+
+.about-btn {
+  background: var(--a-btn-bg);
+  color: #f3f6ec;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.about-btn:hover { background: var(--a-btn-hover); transform: translateY(-2px); }
+
+.about-deco {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.about-deco-top {
+  top: -200px;
+  right: -140px;
+  width: 420px;
+  height: 420px;
+  background: var(--a-deco-light);
+  opacity: 0.7;
+}
+.about-deco-bottom {
+  bottom: -420px;
+  right: -200px;
+  width: 640px;
+  height: 640px;
+  background: var(--a-deco-dark);
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-btn { transition: none; }
+}

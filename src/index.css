@@ -5,14 +5,14 @@
 @theme {
   --color-bg-base: #3f5239;
   --color-base: var(--color-bg-base);
-  --color-bg-deep: #2c3827;
+  --color-bg-deep: #1f2b21;
   --color-deep: var(--color-bg-deep);
   --color-sage: #7f9b6b;
   --color-sage-soft: #b9c9a6;
-  --color-cream: #ececea;
+  --color-cream: #f3f6ec;
   --color-main: var(--color-cream);
   --color-text-main: var(--color-main);
-  --color-text-muted: rgb(236 236 234 / 60%);
+  --color-text-muted: rgb(243 246 236 / 70%);
   --color-muted: var(--color-text-muted);
   --color-border-soft: rgb(255 255 255 / 12%);
   --color-soft: var(--color-border-soft);
