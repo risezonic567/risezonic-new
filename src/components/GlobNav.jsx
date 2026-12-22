@@ -124,9 +124,9 @@ export default function GlobeNav() {
   return (
     <section className="overflow-hidden bg-[#0f1d14] px-5 py-16 text-center text-white">
       <h2 className="text-3xl font-bold sm:text-4xl">Explore Risezonic</h2>
-      <p aria-live="polite" className="mt-3 text-[#c5cfb8]">
-        {active ? `Chhodo aur ${active.label} kholo` : 'Earth ghumao, link ko beech ke circle me lao aur chhod do'}
-      </p>
+<p aria-live="polite" className="mt-3 text-[#c5cfb8]">
+  {active ? `Release to open ${active.label}` : 'Spin the globe, bring a link to the center and release'}
+</p>
 
       <div className="relative mx-auto mt-8 aspect-square w-full max-w-[560px] select-none">
         <canvas
