@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import Hero from '../components/Hero.jsx'
 import { faqs } from '../data/FaqData.js'
 import CtaSection from '../components/CtaSection.jsx'
+import GlobeNav from '../components/GlobNav.jsx'
 
 const HomeAboutSection = lazy(() => import('../components/HomeAboutSection.jsx'))
 const ServicesSection = lazy(() => import('../components/ServicesSection.jsx'))
@@ -25,6 +26,7 @@ export default function Home() {
         <QuoteSection />
         <TestimonialsSection />
         <FaqSection {...faqs.home}/>
+        <GlobeNav/>
       </Suspense>
     </>
   )
