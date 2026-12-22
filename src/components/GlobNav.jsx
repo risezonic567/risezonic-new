@@ -162,11 +162,11 @@ export default function GlobeNav() {
             </div>
 
             {/* Seedhe links: keyboard aur Google ke liye */}
-            <nav className="mt-8 flex flex-wrap justify-center gap-5 text-sm text-white/70">
+            {/* <nav className="mt-8 flex flex-wrap justify-center gap-5 text-sm text-white/70">
                 {PINS.map(({ label, path }) => (
                     <Link key={path} to={path} className="hover:text-white">{label}</Link>
                 ))}
-            </nav>
+            </nav> */}
         </section>
     )
 }
