@@ -55,10 +55,10 @@ export default function Hero() {
               Book a free consultation <ArrowUpRight size={17} />
             </Link>
             <Link
-              to="/work"
+              to="/services"
               className="hero-btn-secondary group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full px-6 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-soft sm:w-auto"
             >
-              See our work <ArrowRight className="transition-transform group-hover:translate-x-1" size={17} />
+              See our Services <ArrowRight className="transition-transform group-hover:translate-x-1" size={17} />
             </Link>
           </motion.div>
         </div>

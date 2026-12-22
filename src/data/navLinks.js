@@ -1,11 +1,11 @@
 export const leftLinks = [
   { label: 'Home', path: '/' },
   { label: 'Services', path: '/services' },
-  { label: 'Work', path: '/work' },
+  { label: 'About Us', path: '/about' },
 ]
 
 export const rightLinks = [
-  { label: 'Process', path: '/process' },
+  { label: 'Package', path: '/package' },
   { label: 'Blog', path: '/blog' },
 ]
 

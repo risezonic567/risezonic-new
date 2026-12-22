@@ -64,6 +64,14 @@ function AuditLink({ onClick, mobile = false }) {
 
 export default function Navbar() {
   const { pathname } = useLocation()
+  const themes = {
+  services: '!bg-[#2f4a33]',
+  about: '!bg-[#24402a]',
+  contact: '!bg-[#3a5237]',
+}
+
+const section = pathname.split('/')[1] // '' matlab Home
+const pageBg = section ? (themes[section] ?? '!bg-[#1f3a28]') : ''
   const reduceMotion = useReducedMotion()
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const { scrollY } = useScroll()
@@ -120,7 +128,7 @@ export default function Navbar() {
       <motion.header
         className={`glass-nav-shell fixed top-4 z-20 w-[calc(100%-2rem)] max-w-[1400px]${isScrolled ? ' is-scrolled' : ''}`}
         initial={reduceMotion ? false : { opacity: 0, y: -28 }}
-        animate={
+        animate={ 
           compact
             ? { opacity: 0, y: -80, transitionEnd: { visibility: 'hidden' } }
             : { opacity: 1, y: 0, visibility: 'visible' }
@@ -129,7 +137,7 @@ export default function Navbar() {
         aria-hidden={compact}
       >
         <nav
-          className={`glass-nav relative mx-auto flex items-center justify-between rounded-full border border-soft px-4 transition-all duration-300 sm:px-6 ${isScrolled ? 'min-h-16 bg-deep/90 py-2 backdrop-blur-2xl' : 'min-h-[76px] bg-cream/10 py-2 backdrop-blur-xl'}`}
+          className={`glass-nav relative mx-auto flex items-center justify-between rounded-full border border-soft px-4 transition-all duration-300 sm:px-6 ${isScrolled ? 'min-h-16 bg-deep/90 py-2 backdrop-blur-2xl' : 'min-h-[76px] bg-cream/10 py-2 backdrop-blur-xl'} ${pageBg}`}
           aria-label="Main navigation"
         >
           {/* Left: logo */}

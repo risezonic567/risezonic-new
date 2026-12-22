@@ -43,15 +43,15 @@ export default function ProcessSection() {
         <header data-reveal className={`mx-auto max-w-3xl text-center ${reveal}`}>
           <div className="flex items-center justify-center gap-4">
             <span className="block h-px w-[60px] bg-[#0f172a]/30" aria-hidden="true" />
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0f172a]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4f7a52]">
               {processContent.eyebrow}
             </span>
             <span className="block h-px w-[60px] bg-[#0f172a]/30" aria-hidden="true" />
           </div>
-          <h2 id="process-heading" className="mt-4 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+          <h2 id="process-heading" className="mt-4 text-3xl text-[#1f3a28] font-bold leading-tight sm:text-4xl lg:text-5xl">
             {processContent.title}
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">{processContent.text}</p>
+          <p className="mt-5 text-base leading-relaxed text-[#3d5545] sm:text-lg">{processContent.text}</p>
         </header>
 
         <ol className="mx-auto mt-14 flex max-w-[1140px] list-none flex-col gap-6 p-0 lg:mt-20">
@@ -73,11 +73,11 @@ export default function ProcessSection() {
                       <Icon size={28} strokeWidth={1.6} />
                     </span>
                     <div>
-                      <h3 className="text-xl font-bold leading-snug text-[#0f172a] lg:text-2xl">
-                        <span className="text-[#0f172a]">{step.number}.</span> {step.title}
+                      <h3 className="text-xl font-bold leading-snug text-[#3d5545] lg:text-2xl">
+                        <span className="text-[#1f3a28]">{step.number}.</span> {step.title}
                       </h3>
                       <span className="my-3 block h-0.5 w-10 bg-[#0f172a]" aria-hidden="true" />
-                      <p className="max-w-md text-[15px] leading-relaxed text-slate-600">{step.text}</p>
+                      <p className="max-w-md text-[15px] leading-relaxed text-[#3d5545]">{step.text}</p>
                     </div>
                   </div>
                 </div>

@@ -1,213 +1,133 @@
-import { useRef } from 'react'
-import { motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowRight, Trophy } from 'lucide-react'
+import { motion, MotionConfig } from 'framer-motion'
+import { ArrowRight, ChartColumnIncreasing, Eye, Handshake, Lightbulb, Rocket, ShieldCheck, Target, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { aboutContent, floatingCards } from '../data/aboutData.js'
-import '../styles/about.css'
 
-function FloatingCard({ card, index, mx, my, reduce }) {
-  const x = useTransform(mx, (v) => v * card.depth)
-  const y = useTransform(my, (v) => v * card.depth)
-  const Icon = card.icon
+// Apni real office / team photos se badlo
+const img = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?cs=tinysrgb&w=900`
+const CULTURE_IMG = img(3184291)
+const TEAM = [img(2379004), img(774909), img(220453), img(1181686), img(1222271)]
 
+// Sirf sahi (real) numbers daalo
+const STATS = [['250+', 'Happy clients'], ['5+', 'Years of excellence'], ['15+', 'Countries served']]
+
+const PURPOSE = [
+  [Target, 'Our Mission', 'To empower businesses with innovative digital solutions that drive growth, efficiency and a better tomorrow.'],
+  [Eye, 'Our Vision', 'To be a global leader in digital innovation, known for our creativity, integrity and positive impact.'],
+]
+
+const VALUES = [
+  [Lightbulb, 'Innovation', 'Always exploring better ways.'],
+  [Handshake, 'Collaboration', 'Growing together.'],
+  [ShieldCheck, 'Integrity', 'Doing what’s right.'],
+  [Users, 'Customer First', 'Your success, our goal.'],
+  [ChartColumnIncreasing, 'Impact', 'Creating a positive change.'],
+]
+
+const tag = 'inline-block rounded-full bg-[#d5ddc9] px-4 py-1 text-xs font-bold uppercase tracking-wider'
+const title = 'mt-3 font-serif text-3xl font-bold leading-tight sm:text-4xl'
+const btn = 'group inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold transition'
+const arrow = <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
+
+// Scroll par aane wala common motion
+const reveal = (delay = 0, x = 0, y = 30) => ({
+  initial: { opacity: 0, x, y },
+  whileInView: { opacity: 1, x: 0, y: 0 },
+  viewport: { once: true, amount: 0.3 },
+  transition: { duration: 0.6, delay, ease: 'easeOut' },
+})
+
+export default function AboutSections() {
   return (
-    <motion.div className={`absolute z-20 ${card.position}`} style={reduce ? undefined : { x, y }}>
-      <motion.div
-        initial={reduce ? false : { opacity: 0, scale: 0.8, y: 24 }}
-        whileInView={{ opacity: 1, scale: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6, delay: 0.3 + index * 0.12, ease: 'easeOut' }}
-      >
-        <motion.div
-          className="about-card flex items-center gap-3 px-3 py-2.5 sm:px-4 sm:py-3"
-          animate={reduce ? undefined : { y: [0, -8, 0] }}
-          transition={{ duration: 4 + index * 0.7, delay: index * 0.4, repeat: Infinity, ease: 'easeInOut' }}
-          whileHover={{ scale: 1.06 }}
-        >
-          <Icon className="about-accent size-6 shrink-0 sm:size-7" strokeWidth={2} />
-          <span className="about-ink text-xs font-semibold leading-tight sm:text-sm">{card.label}</span>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  )
-}
+    <MotionConfig reducedMotion="user">
+      <div className="overflow-hidden bg-[#f5f4ec] px-5 py-12 text-[#24402a]">
+        <div className="mx-auto max-w-6xl space-y-14">
+          {/* Story */}
+          <section className="grid items-center gap-10 lg:grid-cols-2">
+            <motion.div {...reveal(0, -40, 0)} className="relative overflow-hidden rounded-3xl">
+              <img src={CULTURE_IMG} alt="Team working in the office" loading="lazy" className="h-72 w-full object-cover sm:h-80" />
+              <a href="#team" className={`${btn} absolute bottom-4 left-4 bg-[#24402a] !text-white`}>
+                <Users aria-hidden="true" className="size-4" /> Our Culture {arrow}
+              </a>
+            </motion.div>
 
-export default function AboutSection() {
-  const reduce = useReducedMotion()
-  const sectionRef = useRef(null)
-  const rawX = useMotionValue(0)
-  const rawY = useMotionValue(0)
-  const mx = useSpring(rawX, { stiffness: 80, damping: 18 })
-  const my = useSpring(rawY, { stiffness: 80, damping: 18 })
+            <motion.div {...reveal(0.15, 40, 0)}>
+              <p className={tag}>Our story</p>
+              <h2 className={title}>From a simple idea to a growing family</h2>
+              <p className="mt-4 text-[#4b5a4e]">
+                Risezonic was born with a simple belief: technology can do more. It can solve real problems, create opportunities and help businesses thrive. What started as a small team with big dreams is now a trusted digital partner for growing brands.
+              </p>
+              <dl className="mt-7 grid grid-cols-3 divide-x divide-[#24402a]/20">
+                {STATS.map(([value, label], i) => (
+                  <motion.div key={label} {...reveal(0.3 + i * 0.15)} className="flex flex-col-reverse px-3 first:pl-0">
+                    <dt className="text-sm text-[#4b5a4e]">{label}</dt>
+                    <dd className="text-3xl font-bold">{value}</dd>
+                  </motion.div>
+                ))}
+              </dl>
+            </motion.div>
+          </section>
 
-  const ringRotate = useMotionValue(0)
-  const ringHover = useRef(false)
-  const ringDrag = useRef(null)
+          {/* Mission & Vision */}
+          <motion.section {...reveal()} className="grid divide-y divide-[#24402a]/25 rounded-3xl bg-[#dfe5d6] px-6 sm:px-10 md:grid-cols-2 md:divide-x md:divide-y-0">
+            {PURPOSE.map(([Icon, heading, text]) => (
+              <div key={heading} className="group flex items-center gap-6 py-8 md:px-6">
+                <Icon aria-hidden="true" strokeWidth={1.5} className="size-14 shrink-0 transition duration-500 group-hover:rotate-12 group-hover:scale-110" />
+                <div>
+                  <h3 className="font-serif text-xl font-bold">{heading}</h3>
+                  <p className="mt-1 text-sm text-[#4b5a4e]">{text}</p>
+                </div>
+              </div>
+            ))}
+          </motion.section>
 
-  useAnimationFrame((_, delta) => {
-    if (reduce || ringHover.current || ringDrag.current) return
-    ringRotate.set(ringRotate.get() + delta * 0.009) // 0.009 deg/ms = 360deg in 40s
-  })
+          {/* Values */}
+          <section className="text-center">
+            <motion.header {...reveal()}>
+              <p className={tag}>Our values</p>
+              <h2 className={title}>What Drives Us</h2>
+              <p className="mt-2 text-[#4b5a4e]">Our values shape who we are and guide everything we do.</p>
+            </motion.header>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {VALUES.map(([Icon, heading, text], i) => (
+                <motion.li key={heading} {...reveal(i * 0.1)} whileHover={{ y: -8, transition: { duration: 0.2 } }} className="group rounded-2xl border border-[#24402a]/15 bg-white/70 p-5 hover:shadow-lg last:sm:col-span-2 last:lg:col-span-1">
+                  <Icon aria-hidden="true" strokeWidth={1.5} className="mx-auto size-9 transition-transform duration-300 group-hover:scale-125" />
+                  <h3 className="mt-3 font-bold">{heading}</h3>
+                  <p className="mt-1 text-sm text-[#4b5a4e]">{text}</p>
+                </motion.li>
+              ))}
+            </ul>
+          </section>
 
-  const angleOf = (e) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI
-  }
-
-  const ringDown = (e) => {
-    e.currentTarget.setPointerCapture(e.pointerId)
-    ringDrag.current = { start: angleOf(e), base: ringRotate.get() }
-  }
-  const ringMove = (e) => {
-    if (!ringDrag.current) return
-    ringRotate.set(ringDrag.current.base + (angleOf(e) - ringDrag.current.start))
-  }
-  const ringUp = (e) => {
-    ringDrag.current = null
-    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
-  }
-
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] })
-  const decoY1 = useTransform(scrollYProgress, [0, 1], [60, -60])
-  const decoY2 = useTransform(scrollYProgress, [0, 1], [-40, 40])
-
-  const topScale = useTransform(scrollYProgress, [0, 0.3, 1], [0.35, 1, 1.08])
-  const topY = useTransform(scrollYProgress, [0, 0.3, 1], [-40, 0, 40])
-  const topOpacity = useTransform(scrollYProgress, [0, 0.25], [0, 0.7])
-
-  // Neeche wala circle: neeche se upar uthta hai
-  const bottomScale = useTransform(scrollYProgress, [0, 0.35, 1], [0.5, 1, 1.05])
-  const bottomY = useTransform(scrollYProgress, [0, 0.35, 1], [200, 0, -50])
-  const bottomOpacity = useTransform(scrollYProgress, [0, 0.3], [0, 0.9])
-
-  const handleMove = (e) => {
-    if (reduce) return
-    const r = e.currentTarget.getBoundingClientRect()
-    rawX.set((e.clientX - r.left) / r.width - 0.5)
-    rawY.set((e.clientY - r.top) / r.height - 0.5)
-  }
-  const handleLeave = () => {
-    rawX.set(0)
-    rawY.set(0)
-  }
-
-  const container = { hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.12 } } }
-  const item = {
-    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 24 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-  }
-
-  return (
-    <section
-      id="about"
-      ref={sectionRef}
-      className="about-section relative z-10 -mt-10 overflow-hidden rounded-t-[2.5rem] py-20 lg:py-28"
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      aria-labelledby="about-heading"
-    >
-      <motion.div
-        className="about-deco about-deco-top"
-        style={reduce ? undefined : { scale: topScale, y: topY, opacity: topOpacity, originX: 1, originY: 0 }}
-        aria-hidden="true"
-      />
-      <motion.div
-        className="about-deco about-deco-bottom"
-        style={reduce ? undefined : { scale: bottomScale, y: bottomY, opacity: bottomOpacity, originX: 1, originY: 1 }}
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto grid max-w-[1300px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
-        {/* Left: visual */}
-        <div className="relative mx-auto aspect-square w-full max-w-[560px]">
-          <motion.div
-            className="about-blob absolute inset-x-[10%] bottom-0 top-[12%]"
-            initial={reduce ? false : { opacity: 0, scale: 0.6 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ type: 'spring', stiffness: 60, damping: 16 }}
-          />
-
-          <motion.div
-            className="about-ring absolute inset-[3%] cursor-grab touch-none select-none rounded-full active:cursor-grabbing"
-            style={{ rotate: ringRotate }}
-            onPointerEnter={() => { ringHover.current = true }}
-            onPointerLeave={() => { ringHover.current = false }}
-            onPointerDown={ringDown}
-            onPointerMove={ringMove}
-            onPointerUp={ringUp}
-            onPointerCancel={ringUp}
-            aria-hidden="true"
-          >
-            <span className="about-orbit-dot absolute left-1/2 top-0 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full" />
-          </motion.div>
-
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[96%] justify-center">
-            <motion.img
-              src="https://i.postimg.cc/657y6Ch0/Image-4-2.png"
-              alt="Risezonic digital marketing consultant holding a tablet"
-              className="h-full w-auto object-contain"
-              loading="lazy"
-              decoding="async"
-              initial={reduce ? false : { opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
-            />
-          </div>
-          {/* 
-          {floatingCards.map((card, i) => (
-            <FloatingCard key={card.label} card={card} index={i} mx={mx} my={my} reduce={reduce} />
-          ))} */}
-        </div>
-
-        {/* Right: content */}
-        <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }}>
-          <motion.p variants={item} className="about-ink text-base sm:text-lg">
-            {aboutContent.eyebrow}
-          </motion.p>
-          <motion.span
-            variants={{ hidden: { scaleX: reduce ? 1 : 0 }, show: { scaleX: 1, transition: { duration: 0.7 } } }}
-            className="about-rule mt-3 block h-0.5 w-20 origin-left"
-          />
-
-          <motion.h2
-            id="about-heading"
-            variants={item}
-            className="about-heading mt-6 text-3xl font-bold leading-tight sm:text-4xl lg:text-[2.75rem]"
-          >
-            {aboutContent.title}
-          </motion.h2>
-
-          <motion.p variants={item} className="about-muted mt-6 text-base leading-relaxed sm:text-lg">
-            {aboutContent.body}
-          </motion.p>
-
-          <motion.div variants={item} className="mt-8 flex items-center gap-5">
-            <motion.span
-              className="about-trophy grid size-16 shrink-0 place-items-center rounded-full"
-              whileInView={reduce ? undefined : { rotate: [0, -10, 10, 0] }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: 0.5 }}
-            >
-              <Trophy className="size-8" strokeWidth={1.8} />
-            </motion.span>
-            <span className="about-divider h-14 w-px" aria-hidden="true" />
-            <div>
-              <p className="about-heading text-sm font-bold uppercase tracking-wide sm:text-base">{aboutContent.award.title}</p>
-              <p className="about-accent text-sm font-semibold uppercase tracking-wide sm:text-base">{aboutContent.award.subtitle}</p>
-              <p className="about-muted mt-1 text-sm">{aboutContent.award.text}</p>
+          {/* Team */}
+          <section id="team" className="grid scroll-mt-24 items-center gap-10 lg:grid-cols-[2fr_3fr]">
+            <motion.div {...reveal(0, -40, 0)}>
+              <p className={tag}>Our team</p>
+              <h2 className={title}>A Creative Team with a Shared Vision</h2>
+              <p className="mt-4 text-[#4b5a4e]">Our team brings together diverse talent, fresh ideas and deep expertise to turn your ideas into reality.</p>
+              <Link to="/contact" className={`${btn} mt-6 bg-[#24402a] !text-white hover:bg-[#1a2f1f]`}>Work With Us {arrow}</Link>
+            </motion.div>
+            <div className="grid auto-rows-[9rem] grid-cols-2 gap-2 sm:auto-rows-[8rem] sm:grid-cols-4">
+              {TEAM.map((src, i) => (
+                <motion.div key={src} {...reveal(i * 0.1)} className={`overflow-hidden rounded-xl ${i === 0 ? 'col-span-2 row-span-2' : ''}`}>
+                  <img src={src} alt="Risezonic team member" loading="lazy" className="size-full object-cover transition duration-500 hover:scale-110" />
+                </motion.div>
+              ))}
             </div>
-          </motion.div>
+          </section>
 
-          <motion.div variants={item} className="mt-8">
-            <Link to={aboutContent.cta.path} className="about-btn group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold">
-              {aboutContent.cta.label}
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
-          </motion.div>
-        </motion.div>
+          {/* CTA */}
+          <motion.section {...reveal()} className="flex flex-col items-start gap-5 rounded-2xl bg-gradient-to-r from-[#1f3a28] to-[#3a5237] px-7 py-8 text-white md:flex-row md:items-center">
+            <motion.div aria-hidden="true" animate={{ y: [0, -8, 0] }} transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}>
+              <Rocket strokeWidth={1.5} className="size-11" />
+            </motion.div>
+            <div className="flex-1">
+              <h2 className="font-serif text-2xl font-bold">Let’s Build Something Extraordinary Together</h2>
+              <p className="mt-1 text-sm text-white/80">Partner with Risezonic and turn your ideas into measurable success.</p>
+            </div>
+            <Link to="/contact" className={`${btn} bg-[#c5cfb8] !text-[#1f3a28] hover:bg-white`}>Get in Touch {arrow}</Link>
+          </motion.section>
+        </div>
       </div>
-    </section>
+    </MotionConfig>
   )
 }

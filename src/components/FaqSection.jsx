@@ -1,37 +1,17 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
 
-// Yahi array screen aur schema dono ko feed karta hai. Answers apne hisaab se edit karo
-export const faqs = [
-  {
-    q: 'What services does Risezonic offer?',
-    a: 'Risezonic is a digital marketing agency offering SEO, paid ads (Google Ads and Meta Ads), social media marketing, web development, content marketing and branding, all built to bring you leads and sales.',
-  },
-  {
-    q: 'Is Risezonic an offshore company?',
-    a: 'Risezonic is a Delhi-based team that works with clients across India and abroad. You get a dedicated project manager, clear communication and regular reporting, whichever time zone you are in.',
-  },
-  {
-    q: 'How can digital marketing help my business?',
-    a: 'Digital marketing puts your business in front of people who are already searching for what you offer. Through SEO, ads and social media you get more qualified leads, measurable results and better return on every rupee spent.',
-  },
-  {
-    q: 'What is the difference between SEO and PPC?',
-    a: 'SEO earns free organic traffic over time by improving your website rankings on Google, while PPC (pay-per-click) gives instant visibility by paying for every click on your ad. SEO builds long-term growth, PPC delivers quick results, and together they work best.',
-  },
-]
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-}
-
-export default function FaqSection() {
+export default function FaqSection({ title, subtitle, items }) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  }
   const rootRef = useRef(null)
   const baseId = useId()
   const [open, setOpen] = useState(null)
@@ -87,15 +67,15 @@ export default function FaqSection() {
             <span className="block h-px w-12 bg-[#1f3d2b]/20 sm:w-[100px]" aria-hidden="true" />
           </div>
           <h2 id="faq-heading" className="mt-4 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-            Frequently Asked Questions
+            {title}
           </h2>
           <p className="mt-4 text-base text-[#1f3d2b]/70 sm:text-lg">
-            Find answers to common queries about our services.
+            {subtitle}
           </p>
         </header>
 
         <div data-reveal className={`mt-12 border-t border-[#1f3d2b]/15 ${reveal}`}>
-          {faqs.map((f, i) => {
+          {items.map((f, i) => {
             const isOpen = open === i
             const btnId = `${baseId}-q${i}`
             const panelId = `${baseId}-a${i}`

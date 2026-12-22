@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { animate, motion, useReducedMotion } from 'framer-motion'
 import { dashboard } from '../data/heroDashboard.js'
 
 const dotColors = ['#4b6bff', '#4b6bff', '#4b9bff', '#2dd4a8', '#2dd4a8', '#2dd4a8']
@@ -42,14 +42,76 @@ function CountUp({ to, decimals = 0, delay = 0.6, duration = 1.4, reduce }) {
 }
 
 function PerfChart({ reduce }) {
-  const pts = dashboard.points
+  const base = dashboard.points
+  const svgRef = useRef(null)
+  const drag = useRef(null)
+  const spring = useRef(null)
+  const pullRef = useRef(0)
+  const [pull, setPull] = useState({ i: -1, dy: 0 })
+
+  useEffect(() => () => spring.current?.stop(), [])
+
+  // Pakda hua point poora, aas-paas ke points thoda sa saath chalte hain
+  const weight = (j, i) => [1, 0.4, 0.12][Math.abs(j - i)] ?? 0
+  const pts = base.map(([x, y], j) =>
+    pull.i < 0 ? [x, y] : [x, Math.min(152, Math.max(8, y + pull.dy * weight(j, pull.i)))],
+  )
+
   const line = smoothPath(pts)
   const first = pts[0]
   const last = pts[pts.length - 1]
   const area = `${line} L${last[0]} 160 L${first[0]} 160 Z`
 
+  const onDown = (e) => {
+    spring.current?.stop()
+    const rect = svgRef.current.getBoundingClientRect()
+    const px = ((e.clientX - rect.left) / rect.width) * 400
+    // cursor ke sabse nazdeek wala point
+    let i = 0
+    base.forEach(([x], j) => {
+      if (Math.abs(x - px) < Math.abs(base[i][0] - px)) i = j
+    })
+    drag.current = { i, startY: e.clientY, scale: 400 / rect.width }
+    pullRef.current = 0
+    setPull({ i, dy: 0 })
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+
+  const onMove = (e) => {
+    if (!drag.current) return
+    const { i, startY, scale } = drag.current
+    const dy = Math.max(-50, Math.min(110, (e.clientY - startY) * scale))
+    pullRef.current = dy
+    setPull({ i, dy })
+  }
+
+  const onUp = (e) => {
+    if (!drag.current) return
+    const { i } = drag.current
+    drag.current = null
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
+    // Chhodte hi spring se wapas upar (thoda bounce ke saath)
+    spring.current = animate(pullRef.current, 0, {
+      type: 'spring',
+      stiffness: 170,
+      damping: 9,
+      onUpdate: (v) => setPull({ i, dy: v }),
+      onComplete: () => setPull({ i: -1, dy: 0 }),
+    })
+  }
+
   return (
-    <svg className="hero-dash-chart" viewBox="0 0 400 160" role="img" aria-label="Campaign performance trending upward">
+    <svg
+      ref={svgRef}
+      className="hero-dash-chart cursor-grab touch-none select-none active:cursor-grabbing"
+      viewBox="0 0 400 160"
+      role="img"
+      aria-label="Campaign performance trending upward. Drag to pull the graph down, release to bounce back."
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={onUp}
+      onPointerCancel={onUp}
+    >
       <defs>
         <linearGradient id="dash-line" x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stopColor="#b9c9a6" />
@@ -85,15 +147,15 @@ function PerfChart({ reduce }) {
       />
       {pts.map(([x, y], i) => (
         <motion.circle
-          key={`${x}-${y}`}
+          key={base[i].join('-')}
           cx={x}
           cy={y}
-          r="5"
+          r={pull.i === i ? 7 : 5}
           fill={dotColors[i % dotColors.length]}
           style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
           initial={reduce ? false : { scale: 0 }}
           animate={{ scale: 1 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 15, delay: 0.5 + 1.4 * (x / 400) }}
+          transition={{ type: 'spring', stiffness: 300, damping: 15, delay: 0.5 + 1.4 * (base[i][0] / 400) }}
         />
       ))}
     </svg>
@@ -119,6 +181,9 @@ export default function HeroDashboard() {
         </div>
 
         <PerfChart reduce={reduce} />
+        <p className="-mt-2 text-center text-[11px] uppercase tracking-[0.18em] text-white/40">
+          Drag the graph
+        </p>
 
         <div className="grid grid-cols-2 gap-4">
           <div>

@@ -1,7 +1,9 @@
 import { lazy, Suspense } from 'react'
 import Hero from '../components/Hero.jsx'
+import { faqs } from '../data/FaqData.js'
+import CtaSection from '../components/CtaSection.jsx'
 
-const AboutSection = lazy(() => import('../components/AboutSection.jsx'))
+const HomeAboutSection = lazy(() => import('../components/HomeAboutSection.jsx'))
 const ServicesSection = lazy(() => import('../components/ServicesSection.jsx'))
 const ProcessSection = lazy(() => import('../components/ProcessSection.jsx'))
 const StatsSection = lazy(() => import('../components/StatsSection.jsx'))
@@ -15,13 +17,14 @@ export default function Home() {
     <>
       <Hero />
       <Suspense fallback={null}>
-        <AboutSection />
+        <HomeAboutSection />
         <ServicesSection />
         <ProcessSection />
         <StatsSection />
+        <CtaSection/>
         <QuoteSection />
         <TestimonialsSection />
-        <FaqSection />
+        <FaqSection {...faqs.home}/>
       </Suspense>
     </>
   )
