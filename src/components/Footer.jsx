@@ -1,13 +1,19 @@
+
 const links = [
   { label: 'Home', path: '/' },
   { label: 'Services', path: '/services' },
-  // { label: 'About', path: '/About' },
   { label: 'Blog', path: '/blog' },
   { label: 'About Us', path: '/about' },
   { label: 'Packages', path: '/packages' },
 ]
 
-const socials = ['Facebook', 'Instagram', 'LinkedIn', 'YouTube', 'Twitter']
+const socials = [
+  { label: 'Facebook', path: 'https://www.facebook.com/risezonicofficial' },
+  { label: 'Instagram', path: 'https://www.instagram.com/risezonicofficial/' },
+  { label: 'LinkedIn', path: 'https://www.linkedin.com/company/risezonic' },
+  { label: 'YouTube', path: 'https://www.youtube.com/@risezonic' },
+  { label: 'Twitter', path: 'https://twitter.com/risezonicLLP' }
+]
 
 const certificates = [
   { name: 'Google Partner', image: '/certificates/google certificate1.webp' },
@@ -40,8 +46,8 @@ export default function FooterNew() {
             <img src="/logo.png" alt="Risezonic" className="h-12 w-auto" />
             <p className="mt-5 max-w-[280px] text-[15px] leading-6 text-[#dfe4da]">SEO, paid ads, social media and web development, built to bring you leads and sales.</p>
             <div className="mt-5 flex max-w-[280px] flex-wrap gap-2">
-              {socials.map((item) => (
-                <a key={item} href="#" className="rounded-full border border-white/20 px-4 py-2.5 text-[13px] hover:border-[#b5c6a4] hover:text-[#b5c6a4]">{item}</a>
+              {socials.map(({ label, path }) => (
+                <a key={path} href={path} className="rounded-full border border-white/20 px-4 py-2.5 text-[13px] hover:border-[#b5c6a4] hover:text-[#b5c6a4]">{label}</a>
               ))}
             </div>
           </div>
@@ -81,10 +87,9 @@ export default function FooterNew() {
         <div className="mt-14 flex flex-wrap justify-between gap-3 border-t border-white/20 py-6 pb-16 text-[13px]">
           <span>© 2026 Risezonic. All rights reserved.</span>
           <div className="flex gap-6 lg:pr-20">
-            <a href="#" className="underline">Privacy Policy</a>
-            <a href="#" className="underline">Terms &amp; Conditions</a>
+            <a href="/privacy-policy" className="underline">Privacy Policy</a>
+            <a href="/terms-condition" className="underline">Terms &amp; Conditions</a>
             <a href="/sitemap" className="underline">SiteMap</a>
-
           </div>
         </div>
       </div>

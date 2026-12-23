@@ -14,6 +14,11 @@ import ServiceDetails from './pages/ServiceDetails.jsx'
 import BouncingBall from './components/BouncingBall.jsx'
 import About from './pages/About.jsx'
 import Package from './pages/Package.jsx'
+import Blog from './pages/Blog.jsx'
+import BlogDetails from './pages/BlogDetails.jsx'
+import CookieBanner from './components/CookieBanner.jsx'
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsAndConditions from './pages/TermConditions.jsx'
 // import BouncingBallText from './components/BouncingBalltext.jsx'
 
 
@@ -35,40 +40,48 @@ export default function App() {
 
   return (
     <>
-    
-    <div className="min-h-screen bg-base text-main">
-      <Navbar />
-      <main>
-        <Suspense fallback={<div className="grid min-h-screen place-items-center text-muted">Loading...</div>}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/services/:slug" element={<ServiceDetails />} />
 
-            <Route path="/about" element={<About />} />
+      <div className="min-h-screen bg-base text-main">
+        <Navbar />
+        <main>
+          <Suspense fallback={<div className="grid min-h-screen place-items-center text-muted">Loading...</div>}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/services/:slug" element={<ServiceDetails />} />
 
-            <Route path="/package" element={<Package/>} />
-            
-            <Route path="/blog" element={<ComingSoon title="Blog" />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<ComingSoon title="404, page not found" />} />
+              <Route path="/about" element={<About />} />
 
-            <Route path="/sitemap" element={<Sitemap />} />
-            {autoPages.map(({ path, Component }) => (
-              <Route key={path} path={path} element={<Suspense fallback={null}><Component /></Suspense>} />
-            ))}
-          </Routes>
-        </Suspense>
-      </main>
-      {/* <BouncingBallText /> */}
-      {pathname !== '/' || <BouncingBall />}
+              <Route path="/package" element={<Package />} />
 
-      {(pathname !== '/' || scrolled) && <RobotBuddy />}
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogDetails />} />
 
-      {/* <RobotBuddy /> */}
-      <WhatsappButton />
-      <Footer />
-    </div>
+
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<ComingSoon title="404, page not found" />} />
+
+              <Route path="/sitemap" element={<Sitemap />} />
+              {autoPages.map(({ path, Component }) => (
+                <Route key={path} path={path} element={<Suspense fallback={null}><Component /></Suspense>} />
+              ))}
+
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path='/terms-condition' element={<TermsAndConditions />} />
+            </Routes>
+          </Suspense>
+        </main>
+        {/* <BouncingBallText /> */}
+        {pathname !== '/' || <BouncingBall />}
+
+        {(pathname !== '/' || scrolled) && <RobotBuddy />}
+
+        {/* <RobotBuddy /> */}
+        <WhatsappButton />
+        <Footer />
+
+        <CookieBanner />
+      </div>
     </>
   )
 }

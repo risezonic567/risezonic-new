@@ -1,7 +1,7 @@
 export const leftLinks = [
   { label: 'Home', path: '/' },
-  { label: 'Services', path: '/services' },
   { label: 'About Us', path: '/about' },
+  { label: 'Services', path: '/services' },
 ]
 
 export const rightLinks = [

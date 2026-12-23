@@ -7,7 +7,7 @@ import world from 'world-atlas/land-110m.json'
 
 const land = feature(world, world.objects.land)
 
-// Path apne App.jsx wale routes se match karo. at = [longitude, latitude]
+
 const PINS = [
     { label: 'Home', path: '/', at: [0, 20] },
     { label: 'Services', path: '/services', at: [60, -15] },
@@ -19,9 +19,8 @@ const PINS = [
 
 const SIZE = 600
 const RADIUS = 280
-const SNAP = 0.5 // beech se kitni duri tak link pakda jaye (radian)
+const SNAP = 0.5 
 const project = ([x, y]) => geoOrthographic().scale(RADIUS).translate([SIZE / 2, SIZE / 2]).rotate([x, y])
-// Globe ke beech me abhi kaun sa point hai
 const nearest = ([x, y]) =>
     PINS.map((pin) => ({ pin, d: geoDistance(pin.at, [-x, -y]) })).sort((a, b) => a.d - b.d)[0]
 
