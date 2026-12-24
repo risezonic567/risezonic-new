@@ -4,7 +4,7 @@ const links = [
   { label: 'Services', path: '/services' },
   { label: 'Blog', path: '/blog' },
   { label: 'About Us', path: '/about' },
-  { label: 'Packages', path: '/packages' },
+  { label: 'Package', path: '/package' },
 ]
 
 const socials = [
