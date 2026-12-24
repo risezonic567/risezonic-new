@@ -18,9 +18,8 @@ function Reveal({ show, from = 'y', index = 0, className = '', children }) {
   return (
     <div
       style={{ transitionDelay: `${index * 90}ms` }}
-      className={`transition duration-700 ease-out motion-reduce:transition-none ${
-        show ? 'translate-x-0 translate-y-0 opacity-100' : `${hidden} opacity-0`
-      } ${className}`}
+      className={`transition duration-700 ease-out motion-reduce:transition-none ${show ? 'translate-x-0 translate-y-0 opacity-100' : `${hidden} opacity-0`
+        } ${className}`}
     >
       {children}
     </div>
@@ -114,10 +113,10 @@ export default function QuoteSection() {
       className="relative overflow-hidden bg-[#f3f6ec] py-20 lg:py-28"
     >
       {/* Soft decorative circles */}
-      <span aria-hidden="true" className="pointer-events-none absolute -left-24 -top-28 size-80 rounded-full bg-[#cfdcc2]/70" />
-      <span aria-hidden="true" className="pointer-events-none absolute -left-40 -top-44 size-80 rounded-full bg-[#3f5239]" />
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-44 -right-28 size-96 rounded-full bg-[#cfdcc2]/70" />
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-56 -right-44 size-96 rounded-full bg-[#3f5239]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -left-12 -top-14 size-40 rounded-full bg-[#cfdcc2]/70 lg:-left-24 lg:-top-28 lg:size-80" />
+      <span aria-hidden="true" className="pointer-events-none absolute -left-20 -top-24 size-40 rounded-full bg-[#3f5239] lg:-left-40 lg:-top-44 lg:size-80" />
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-12 size-48 rounded-full bg-[#cfdcc2]/70 lg:-bottom-44 lg:-right-28 lg:size-96" />
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-28 -right-24 size-48 rounded-full bg-[#3f5239] lg:-bottom-56 lg:-right-44 lg:size-96" />
 
       <div className="relative z-10 mx-auto grid max-w-[1200px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1px_1.15fr] lg:gap-14">
         {/* Left */}

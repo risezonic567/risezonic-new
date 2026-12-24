@@ -3,9 +3,9 @@ import { ArrowRight, Clock, Mail, MapPin, Phone } from 'lucide-react'
 
 // Apni asli details yahan daalo
 const EMAIL = 'hello@risezonic.com'
-const PHONE = '+91 98765 43210'
+const PHONE = '919711110975'
 const ADDRESS = 'RZ11/D, Upper Ground Floor Opp. Palam Metro Station Gate No 3, Palam Dwarka Road, Delhi, 110045'
-// web3forms.com se free access key lo
+
 const ACCESS_KEY = 'YOUR_ACCESS_KEY'
 const MAP_QUERY = encodeURIComponent(ADDRESS)
 

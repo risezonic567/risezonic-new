@@ -19,6 +19,7 @@ import BlogDetails from './pages/BlogDetails.jsx'
 import CookieBanner from './components/CookieBanner.jsx'
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from './pages/TermConditions.jsx'
+import SEO from './seo/SEO.jsx'
 // import BouncingBallText from './components/BouncingBalltext.jsx'
 
 
@@ -44,6 +45,8 @@ export default function App() {
       <div className="min-h-screen bg-base text-main">
         <Navbar />
         <main>
+          <SEO />
+
           <Suspense fallback={<div className="grid min-h-screen place-items-center text-muted">Loading...</div>}>
             <Routes>
               <Route path="/" element={<Home />} />
