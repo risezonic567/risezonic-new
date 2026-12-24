@@ -20,6 +20,7 @@ import CookieBanner from './components/CookieBanner.jsx'
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from './pages/TermConditions.jsx'
 import SEO from './seo/SEO.jsx'
+import SmoothCursor from './components/SmoothCursor.jsx'
 // import BouncingBallText from './components/BouncingBalltext.jsx'
 
 
@@ -84,6 +85,7 @@ export default function App() {
         <Footer />
 
         <CookieBanner />
+        <SmoothCursor />
       </div>
     </>
   )
